@@ -1,0 +1,654 @@
+/* Duolingo-Inspired Theme for QuizHub */
+
+/* Import Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@600;700;800&display=swap');
+
+:root {
+  /* Duolingo Color Palette */
+  --duo-green: #58CC02;
+  --duo-green-dark: #4CAD02;
+  --duo-blue: #1CB0F6;
+  --duo-blue-dark: #1899D6;
+  --duo-red: #FF4B4B;
+  --duo-red-dark: #E63939;
+  --duo-yellow: #FFC800;
+  --duo-yellow-dark: #E6B400;
+  --duo-purple: #CE82FF;
+  --duo-pink: #FF66C4;
+  --duo-orange: #FF9600;
+  
+  /* Backgrounds */
+  --bg-main: #FFFFFF;
+  --bg-secondary: #F7F7F7;
+  --bg-tertiary: #EFEFEF;
+  --bg-hover: #E5E5E5;
+  
+  /* Text */
+  --text-primary: #3C3C3C;
+  --text-secondary: #777777;
+  --text-light: #AFAFAF;
+  --text-white: #FFFFFF;
+  
+  /* Borders */
+  --border-light: #E5E5E5;
+  --border-medium: #DADADA;
+  --border-dark: #AFAFAF;
+  
+  /* Shadows - Duolingo uses bottom borders instead of shadows */
+  --shadow-button: 0 4px 0;
+  --shadow-card: 0 2px 4px rgba(0,0,0,0.08);
+  --shadow-hover: 0 4px 8px rgba(0,0,0,0.12);
+  
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+  
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  
+  /* Typography */
+  --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Poppins', 'Nunito', sans-serif;
+  
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Resets */
+* {
+  box-sizing: border-box;
+  text-decoration: none !important;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1.1rem; }
+
+/* Buttons - Duolingo Style with Bottom Border */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 14px 28px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-transform: none;
+  position: relative;
+  box-shadow: none !important;
+}
+
+.btn-primary {
+  background: var(--duo-blue);
+  color: var(--text-white);
+  border-bottom: 4px solid var(--duo-blue-dark);
+}
+
+.btn-primary:hover {
+  background: var(--duo-blue-dark);
+  transform: translateY(-2px);
+  border-bottom-width: 6px;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  border-bottom-width: 2px;
+}
+
+.btn-success {
+  background: var(--duo-green);
+  color: var(--text-white);
+  border-bottom: 4px solid var(--duo-green-dark);
+}
+
+.btn-success:hover {
+  background: var(--duo-green-dark);
+  transform: translateY(-2px);
+  border-bottom-width: 6px;
+}
+
+.btn-success:active {
+  transform: translateY(0);
+  border-bottom-width: 2px;
+}
+
+.btn-danger {
+  background: var(--duo-red);
+  color: var(--text-white);
+  border-bottom: 4px solid var(--duo-red-dark);
+}
+
+.btn-danger:hover {
+  background: var(--duo-red-dark);
+  transform: translateY(-2px);
+  border-bottom-width: 6px;
+}
+
+.btn-warning {
+  background: var(--duo-yellow);
+  color: var(--text-primary);
+  border-bottom: 4px solid var(--duo-yellow-dark);
+}
+
+.btn-warning:hover {
+  background: var(--duo-yellow-dark);
+  transform: translateY(-2px);
+  border-bottom-width: 6px;
+}
+
+.btn-outline-primary {
+  background: white;
+  color: var(--duo-blue);
+  border: 3px solid var(--duo-blue);
+  border-bottom: 4px solid var(--duo-blue);
+}
+
+.btn-outline-primary:hover {
+  background: var(--duo-blue);
+  color: white;
+  transform: translateY(-2px);
+  border-bottom-width: 6px;
+}
+
+.btn-outline-secondary {
+  background: white;
+  color: var(--text-secondary);
+  border: 3px solid var(--border-medium);
+  border-bottom: 4px solid var(--border-medium);
+}
+
+.btn-outline-secondary:hover {
+  background: var(--bg-secondary);
+  transform: translateY(-2px);
+  border-bottom-width: 6px;
+}
+
+.btn-lg {
+  padding: 18px 36px;
+  font-size: 1.15rem;
+  border-radius: var(--radius-lg);
+}
+
+.btn-sm {
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  border-radius: var(--radius-sm);
+}
+
+/* Cards - Duolingo Style */
+.card {
+  background: white;
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  border-bottom: 4px solid var(--border-light);
+  box-shadow: none;
+  transition: all var(--transition-normal);
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-bottom-width: 6px;
+  box-shadow: var(--shadow-hover);
+}
+
+.card-header {
+  background: white;
+  border-bottom: 2px solid var(--border-light);
+  padding: var(--space-lg);
+  font-weight: 800;
+  font-size: 1.15rem;
+  font-family: var(--font-heading);
+}
+
+.card-body {
+  padding: var(--space-lg);
+}
+
+/* Form Controls - Duolingo Style */
+.form-control, .form-select {
+  font-family: var(--font-body);
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  font-size: 1rem;
+  transition: all var(--transition-fast);
+  background: white;
+  color: var(--text-primary);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--duo-blue);
+  box-shadow: 0 0 0 4px rgba(28, 176, 246, 0.15);
+  outline: none;
+  background: white;
+}
+
+.form-label {
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+  font-size: 1rem;
+}
+
+/* Badges - Duolingo Style */
+.badge {
+  border-radius: var(--radius-full);
+  padding: 6px 14px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  border: none;
+}
+
+.badge-primary, .bg-primary {
+  background: var(--duo-blue) !important;
+}
+
+.badge-success, .bg-success {
+  background: var(--duo-green) !important;
+}
+
+.badge-danger, .bg-danger {
+  background: var(--duo-red) !important;
+}
+
+.badge-warning, .bg-warning {
+  background: var(--duo-yellow) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Alerts - Duolingo Style */
+.alert {
+  border-radius: var(--radius-lg);
+  border: none;
+  border-left: 6px solid;
+  font-weight: 600;
+  padding: var(--space-lg);
+}
+
+.alert-success {
+  background: #E8F8E5;
+  border-left-color: var(--duo-green);
+  color: #2D7A1F;
+}
+
+.alert-danger {
+  background: #FFE8E8;
+  border-left-color: var(--duo-red);
+  color: #C41E1E;
+}
+
+.alert-info {
+  background: #E5F5FF;
+  border-left-color: var(--duo-blue);
+  color: #1899D6;
+}
+
+.alert-warning {
+  background: #FFF8E5;
+  border-left-color: var(--duo-yellow);
+  color: #B38F00;
+}
+
+/* Navbar - Duolingo Style */
+.navbar {
+  background: white !important;
+  border-bottom: 2px solid var(--border-light);
+  padding: var(--space-md) 0;
+  box-shadow: var(--shadow-card);
+}
+
+.navbar-brand {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 1.75rem;
+  color: var(--duo-green) !important;
+  transition: all var(--transition-fast);
+}
+
+.navbar-brand:hover {
+  color: var(--duo-green-dark) !important;
+  transform: scale(1.05);
+}
+
+.nav-link {
+  color: var(--text-primary) !important;
+  font-weight: 700;
+  padding: 10px 16px !important;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  margin: 0 4px;
+}
+
+.nav-link:hover {
+  background: var(--bg-secondary);
+  color: var(--duo-blue) !important;
+  transform: scale(1.05);
+}
+
+/* Progress Bar - Duolingo Style */
+.progress {
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: var(--border-light);
+  overflow: visible;
+  border: 2px solid var(--border-light);
+}
+
+.progress-bar {
+  background: linear-gradient(to right, var(--duo-green), var(--duo-green-dark));
+  border-radius: var(--radius-full);
+  transition: width var(--transition-normal);
+  position: relative;
+}
+
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  right: 4px;
+  height: 40%;
+  background: rgba(255,255,255,0.3);
+  border-radius: var(--radius-full);
+}
+
+/* Table - Duolingo Style */
+.table {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2px solid var(--border-light);
+}
+
+.table thead th {
+  background: var(--bg-secondary);
+  border: none;
+  font-weight: 800;
+  color: var(--text-primary);
+  padding: var(--space-md);
+  font-family: var(--font-heading);
+}
+
+.table tbody td {
+  padding: var(--space-md);
+  vertical-align: middle;
+  border-color: var(--border-light);
+  font-weight: 600;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background: #FAFAFA;
+}
+
+.table-hover tbody tr:hover {
+  background: var(--bg-secondary);
+}
+
+/* Modal - Duolingo Style */
+.modal-content {
+  border-radius: var(--radius-xl);
+  border: none;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+  border-bottom: 2px solid var(--border-light);
+  padding: var(--space-xl);
+  background: white;
+}
+
+.modal-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+
+.modal-body {
+  padding: var(--space-xl);
+}
+
+.modal-footer {
+  border-top: 2px solid var(--border-light);
+  padding: var(--space-xl);
+  background: white;
+}
+
+/* Tabs - Duolingo Style */
+.nav-tabs {
+  border-bottom: 3px solid var(--border-light);
+  margin-bottom: var(--space-lg);
+}
+
+.nav-tabs .nav-link {
+  border: none;
+  border-bottom: 4px solid transparent;
+  color: var(--text-secondary);
+  font-weight: 800;
+  padding: var(--space-md) var(--space-lg);
+  margin: 0 var(--space-xs);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: transparent;
+  font-family: var(--font-heading);
+  transition: all var(--transition-fast);
+}
+
+.nav-tabs .nav-link:hover {
+  border-bottom-color: var(--border-medium);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.nav-tabs .nav-link.active {
+  border-bottom-color: var(--duo-green);
+  color: var(--duo-green);
+  background: white;
+}
+
+/* List Group - Duolingo Style */
+.list-group-item {
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-sm);
+  transition: all var(--transition-fast);
+  font-weight: 600;
+  background: white;
+}
+
+.list-group-item:hover {
+  background: var(--bg-secondary);
+  transform: translateX(4px);
+  border-color: var(--duo-blue);
+}
+
+.list-group-item.active {
+  background: var(--duo-blue);
+  border-color: var(--duo-blue);
+  color: white;
+  font-weight: 800;
+}
+
+/* Spinner - Duolingo Style */
+.spinner-border {
+  border-width: 4px;
+  border-color: var(--duo-blue);
+  border-right-color: transparent;
+}
+
+/* Animations */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+@keyframes pulse-scale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-bounce {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+.animate-pulse {
+  animation: pulse-scale 2s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease-out;
+}
+
+.animate-pop-in {
+  animation: pop-in 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Utility Classes */
+.text-gradient-green {
+  background: linear-gradient(135deg, var(--duo-green), var(--duo-green-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, var(--duo-blue), var(--duo-blue-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.shadow-duo {
+  box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+}
+
+.rounded-duo {
+  border-radius: var(--radius-lg);
+}
+
+/* Icon Styles */
+.icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  border: 3px solid;
+}
+
+.icon-circle-green {
+  background: var(--duo-green);
+  border-color: var(--duo-green-dark);
+  color: white;
+}
+
+.icon-circle-blue {
+  background: var(--duo-blue);
+  border-color: var(--duo-blue-dark);
+  color: white;
+}
+
+.icon-circle-yellow {
+  background: var(--duo-yellow);
+  border-color: var(--duo-yellow-dark);
+  color: var(--text-primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.5rem; }
+  
+  .btn-lg {
+    padding: 16px 28px;
+    font-size: 1rem;
+  }
+  
+  .card {
+    border-radius: var(--radius-md);
+  }
+  
+  .modal-content {
+    border-radius: var(--radius-lg);
+  }
+}
+
+/* Remove ALL text decorations */
+a, a:hover, a:focus, a:active, a:visited,
+.nav-link, .nav-link:hover,
+.btn, .btn:hover,
+.card-title, .card-title:hover,
+* {
+  text-decoration: none !important;
+}

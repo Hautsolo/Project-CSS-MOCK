@@ -1,0 +1,260 @@
+/* Homepage Layout - Duolingo Style */
+.homepage {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  min-height: calc(100vh - 80px);
+}
+
+.homepage-loading {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Header - Duolingo Style */
+.homepage-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 2rem 0;
+  animation: slide-up 0.6s ease-out;
+}
+
+.homepage-title {
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+  color: var(--duo-green);
+  text-decoration: none !important;
+  cursor: default;
+  user-select: none;
+  letter-spacing: -1px;
+}
+
+.homepage-title:hover {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+.homepage-subtitle {
+  font-size: 1.3rem;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+  font-weight: 600;
+}
+
+/* Homepage sections layout - Duolingo Style */
+.homepage-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+/* Quiz Sections - Duolingo Style */
+.quiz-section {
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  border: 2px solid var(--border-light);
+  border-bottom: 4px solid var(--border-light);
+  transition: all var(--transition-normal);
+  animation: pop-in 0.5s ease-out;
+}
+
+.quiz-section:hover {
+  transform: translateY(-4px);
+  border-bottom-width: 6px;
+  box-shadow: var(--shadow-hover);
+}
+
+.section-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none !important;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 0;
+  font-weight: 600;
+}
+
+/* Quiz Grid - Duolingo Style */
+.quiz-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+/* Quiz Cards - Duolingo Style */
+.quiz-card {
+  background: white;
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  border-bottom: 4px solid var(--border-medium);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+  box-shadow: none;
+  animation: pop-in 0.4s ease-out;
+}
+
+.quiz-card:hover {
+  transform: translateY(-4px);
+  border-bottom-width: 6px;
+  box-shadow: var(--shadow-hover);
+  border-color: var(--duo-blue);
+}
+
+/* Quiz Card Image - Duolingo Style */
+.quiz-card-image {
+  width: 100%;
+  height: 140px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, var(--duo-green), var(--duo-blue));
+}
+
+/* Card Content */
+.quiz-card-header,
+.quiz-card-description,
+.quiz-card-stats,
+.quiz-card-footer {
+  padding: 0 1.5rem;
+}
+
+.quiz-card-header {
+  padding-top: 1.5rem;
+  padding-bottom: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.quiz-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--text-primary);
+  flex: 1;
+  line-height: 1.3;
+  text-decoration: none !important;
+}
+
+.quiz-card-fire {
+  font-size: 1.3rem;
+  margin-left: 0.5rem;
+  opacity: 0.9;
+  animation: pulse-scale 2s ease-in-out infinite;
+}
+
+.quiz-card-description {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+/* Card Stats - Duolingo Style */
+.quiz-card-stats {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--border-light);
+}
+
+.quiz-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.quiz-stat-icon {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.quiz-stat-count {
+  font-weight: 800;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.quiz-stat-label {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Card Footer - Duolingo Style */
+.quiz-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding-bottom: 1.5rem;
+}
+
+.quiz-card-creator {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  font-weight: 700;
+}
+
+.quiz-creator-label {
+  opacity: 0.8;
+}
+
+.quiz-creator-name {
+  font-weight: 800;
+  color: var(--duo-blue);
+}
+
+.quiz-card-date {
+  opacity: 0.8;
+  font-weight: 600;
+}
+
+/* Responsive Design - Duolingo Style */
+@media (max-width: 1200px) {
+  .homepage-sections {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .homepage-title {
+    font-size: 2.5rem;
+  }
+  
+  .section-title {
+    font-size: 1.6rem;
+  }
+  
+  .quiz-section {
+    padding: 1.5rem;
+  }
+}
